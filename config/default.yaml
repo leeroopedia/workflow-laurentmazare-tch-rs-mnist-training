@@ -1,0 +1,43 @@
+# Default configuration for MNIST training workflow.
+# Mirrors the tch-rs MNIST examples from https://github.com/LaurentMazare/tch-rs
+
+# Dataset
+data:
+  dir: "data"                    # Directory containing MNIST binary files
+  image_dim: 784                 # Flattened image dimension (28x28)
+  num_classes: 10                # Number of digit classes (0-9)
+
+# Model selection: "linear", "nn", or "conv"
+model:
+  type: "nn"                     # Default: two-layer feedforward network
+
+# Architecture-specific parameters
+linear:
+  # Bare-tensor linear classifier (no hidden layers)
+  learning_rate: 1.0
+  epochs: 200
+
+nn:
+  # Two-layer feedforward network with ReLU
+  hidden_nodes: 128
+  learning_rate: 0.001           # Adam default
+  optimizer: "adam"
+  epochs: 200
+
+conv:
+  # CNN with conv2d, max_pool, dropout
+  conv1_out_channels: 32
+  conv2_out_channels: 64
+  fc1_out_features: 1024
+  kernel_size: 5
+  dropout: 0.5
+  learning_rate: 0.0001          # Adam with lower LR for CNN
+  optimizer: "adam"
+  batch_size: 256
+  epochs: 100
+
+# Training
+training:
+  device: "auto"                 # "auto" = CUDA if available, else CPU
+  seed: null                     # Random seed (null = no fixed seed)
+  log_interval: 1                # Print metrics every N epochs
